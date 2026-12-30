@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Frentes from '../components/Frentes.astro';
+import Metodo from '../components/Metodo.astro';
+import Chamada from '../components/Chamada.astro';
+---
+<Base titulo="Marcelo Oliveira Marketing Digital & IA | Marketing, sites, IA e automação"
+  descricao="Marketing digital, criação de sites, inteligência artificial e automação integrados para empresas e profissionais fortalecerem presença, comunicação e processos.">
+  <section class="abertura" data-state="0" data-x="2.6" data-y="0" data-scale="1" data-alpha="1">
+    <div class="wrap">
+      <p class="rotulo">Marketing Digital & IA</p>
+      <h1>Estratégia e tecnologia, conectadas ao seu negócio.</h1>
+      <p class="lead">Marketing digital, criação de sites, inteligência artificial e automação trabalhando como um só sistema, para a sua empresa se apresentar melhor e operar com menos atrito.</p>
+      <div class="acoes">
+        <a class="btn btn-ouro" href="/contato/">Falar sobre a minha empresa</a>
+        <a class="btn btn-linha" href="/solucoes/">Conhecer as soluções</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cena fundo" data-state="1" data-x="0" data-y="0" data-scale="1.1" data-alpha="0.16">
+    <div class="wrap">
+      <div class="cabeca" data-reveal>
+        <h2>Quatro especialidades, o mesmo peso.</h2>
+        <p class="lead">Cada uma resolve uma parte. Juntas, evitam que a empresa tenha peças soltas que não conversam entre si.</p>
+      </div>
+      <Frentes />
+    </div>
+  </section>
+
+  <section class="cena claro" data-eclipse>
+    <div class="wrap">
+      <div class="cabeca">
+        <h2>O valor está na ligação entre as partes.</h2>
+        <p class="lead">Um exemplo de como as especialidades se encadeiam, desde o primeiro contato de um interessado até o ajuste do próximo passo.</p>
+      </div>
+      <ol class="caminho">
+        <li data-reveal><b>Marketing Digital</b><h3>A mensagem certa chama</h3><p>Posicionamento, conteúdo e anúncios apresentam a empresa a quem precisa dela.</p></li>
+        <li data-reveal><b>Criação de Sites</b><h3>O site explica</h3><p>Uma página clara responde às dúvidas e conduz para a conversa.</p></li>
+        <li data-reveal><b>Inteligência Artificial</b><h3>A IA interpreta</h3><p>Um assistente ajuda a entender o pedido e a reunir as informações iniciais.</p></li>
+        <li data-reveal><b>Automação</b><h3>O fluxo organiza</h3><p>O contato é registrado, encaminhado e não depende da memória de ninguém.</p></li>
+      </ol>
+      <p style="margin-top:48px">Nem toda empresa precisa das quatro frentes ao mesmo tempo. O diagnóstico define por onde começar.</p>
+    </div>
+  </section>
+
+  <section class="cena" data-state="2" data-x="3.2" data-y="0" data-scale="0.75" data-alpha="0.3">
+    <div class="wrap">
+      <div class="cabeca" data-reveal>
+        <p class="rotulo">Método</p>
+        <h2>Do entendimento à evolução.</h2>
+        <p class="lead">Cinco etapas para saber o que está sendo feito, por quê e qual vem depois.</p>
+      </div>
+      <Metodo />
+    </div>
+  </section>
+
+  <Chamada />
+</Base>

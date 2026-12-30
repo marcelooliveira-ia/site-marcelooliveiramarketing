@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import Chamada from '../../components/Chamada.astro';
+import { solucoes } from '../../data/solucoes.js';
+
+export function getStaticPaths() {
+  return solucoes.map((s, i) => ({ params: { slug: s.slug }, props: { s, i } }));
+}
+const { s, i } = Astro.props;
+const comparar = s.slug === 'automacao' || s.slug === 'inteligencia-artificial';
+---
+<Base titulo={`${s.nome} | Marcelo Oliveira Marketing Digital & IA`} descricao={s.descricao} cena={{ s: 1, x: 3.6, y: 0.4, k: 0.8 }}>
+  <script is:inline define:vars={{ i }}>document.body.dataset.fita = i;</script>
+  <section class="topo-pagina">
+    <div class="wrap">
+      <p class="rotulo">{s.nome}</p>
+      <h1>{s.titulo}</h1>
+      <p class="lead">{s.intro}</p>
+      <div class="acoes">
+        <a class="btn btn-ouro" href="/contato/">Conversar sobre isso</a>
+        <a class="btn btn-linha" href="#o-que-envolve">Ver o que envolve</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cena fundo">
+    <div class="wrap duas">
+      <div class="grudado"><h2>Quando faz sentido</h2></div>
+      <ul class="sinais">{s.sinais.map((t) => <li data-reveal>{t}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="cena claro" id="o-que-envolve" data-eclipse>
+    <div class="wrap">
+      <div class="cabeca"><h2>O que envolve</h2></div>
+      <dl class="lista">{s.frentes.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  {comparar && (
+    <section class="cena claro" style="padding-top:0">
+      <div class="wrap">
+        <div class="cabeca"><h2>Inteligência Artificial não é o mesmo que Automação</h2></div>
+        <div class="par">
+          <div><h3>Inteligência Artificial</h3><p>Lida com o que varia: interpreta texto, classifica, resume e sugere. O resultado é provável, não garantido, e precisa de limites e revisão.</p></div>
+          <div><h3>Automação</h3><p>Segue regras definidas: quando algo acontece, executa os passos combinados, sempre da mesma forma.</p></div>
+          <div class="juntas"><h3>Como trabalham juntas</h3><p>A IA entende o que chegou. A automação leva para o lugar certo. As pessoas decidem o que exige julgamento.</p>
+            <ol class="fluxo"><li>Mensagem chega</li><li>IA identifica o assunto</li><li>Automação registra e avisa</li><li>Pessoa responde</li></ol></div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="cena">
+    <div class="wrap duas">
+      <div class="grudado"><h2>Como se conecta</h2><p class="lead" style="margin-top:20px">{s.nome} rende mais quando não trabalha sozinha.</p></div>
+      <ul class="principios">
+        {solucoes.filter((o) => o.slug !== s.slug).map((o) => (
+          <li data-reveal><h3><a class="seta" href={`/solucoes/${o.slug}/`}>{o.nome}</a></h3><p>{s.conecta[o.slug]}</p></li>
+        ))}
+        <li data-reveal><h3><a class="seta" href="/sobre/#metodo">Método em cinco etapas</a></h3><p>Entendimento, estratégia, desenvolvimento, implementação e evolução.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <Chamada titulo={`Vamos falar de ${s.nome}?`} msg={`Olá, Marcelo. Quero conversar sobre ${s.nome}.`} />
+</Base>

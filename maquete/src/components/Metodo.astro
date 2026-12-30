@@ -1,0 +1,6 @@
+---
+import { metodo } from '../data/site.js';
+---
+<ol class="metodo">
+  {metodo.map((m) => <li data-reveal><h3>{m.t}</h3><p>{m.d}</p></li>)}
+</ol>

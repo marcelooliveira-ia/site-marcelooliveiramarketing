@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Chamada from '../../components/Chamada.astro';
+import { getCollection } from 'astro:content';
+const artigos = (await getCollection('conteudos')).sort((a, b) => b.data.data - a.data.data);
+const temas = ['Marketing Digital', 'Tecnologia', 'Inteligência Artificial', 'Automação', 'Transformação digital'];
+---
+<Base titulo="Conteúdos | Marcelo Oliveira Marketing Digital & IA"
+  descricao="Artigos e análises sobre marketing digital, tecnologia, inteligência artificial, automação e transformação digital."
+  cena={{ s: 1, x: 3.8, y: 0.8, k: 0.65, a: 0.6 }}>
+  <section class="topo-pagina">
+    <div class="wrap">
+      <p class="rotulo">Conteúdos</p>
+      <h1>Ideias para decidir com mais clareza.</h1>
+      <p class="lead">Análises sobre marketing, tecnologia e inteligência artificial, escritas para quem conduz um negócio.</p>
+      <ul class="temas" aria-label="Temas">{temas.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </section>
+  <section class="cena fundo" style="padding-top:40px">
+    <div class="wrap">
+      <ul class="artigos">
+        {artigos.map((a) => (
+          <li data-reveal><a href={`/conteudos/${a.id}/`}>
+            <span>{a.data.tema}</span>
+            <div><h2>{a.data.titulo}</h2><p>{a.data.resumo}</p></div>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Chamada titulo="Quer aplicar isso no seu negócio?" />
+</Base>

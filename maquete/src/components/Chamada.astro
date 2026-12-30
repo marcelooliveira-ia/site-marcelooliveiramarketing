@@ -1,0 +1,14 @@
+---
+import { wa } from '../data/site.js';
+const { titulo = 'Qual é o próximo passo da sua empresa?', texto = 'Conte o que precisa melhorar. A conversa começa pelo problema, e só depois vem a escolha das ferramentas.', msg } = Astro.props;
+---
+<section class="final" data-state="3" data-x="1.6" data-y="0.2" data-scale="0.95" data-alpha="0.6">
+  <div class="wrap">
+    <h2 data-reveal>{titulo}</h2>
+    <p class="lead" data-reveal>{texto}</p>
+    <div class="acoes">
+      <a class="btn btn-ouro" href={wa(msg)} target="_blank" rel="noopener">Conversar pelo WhatsApp</a>
+      <a class="btn btn-linha" href="/contato/">Ver formas de contato</a>
+    </div>
+  </div>
+</section>

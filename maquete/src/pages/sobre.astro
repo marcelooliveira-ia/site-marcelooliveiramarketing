@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Metodo from '../components/Metodo.astro';
+import Chamada from '../components/Chamada.astro';
+---
+<Base titulo="Sobre Marcelo Oliveira | Marketing Digital & IA"
+  descricao="A visão de Marcelo Oliveira: marketing e tecnologia integrados, pensamento estratégico, criatividade aplicada e uso criterioso de IA."
+  cena={{ s: 0, x: 4.2, y: 1, k: 0.62, a: 0.32 }}>
+  <section class="topo-pagina">
+    <div class="wrap duas" style="align-items:center">
+      <img class="retrato" src="/img/marcelo-oliveira.jpg" width="640" height="640" alt="Retrato de Marcelo Oliveira">
+      <div>
+        <p class="rotulo">Sobre</p>
+        <h1>Marketing e tecnologia na mesma mesa.</h1>
+        <p class="lead">Sou Marcelo Oliveira, publicitário. Trabalho na união entre comunicação e tecnologia, porque uma boa campanha perde força quando o site não explica, o contato se perde ou a rotina não acompanha.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cena fundo">
+    <div class="wrap duas">
+      <div class="grudado"><h2>Como penso o trabalho</h2></div>
+      <ul class="principios">
+        <li data-reveal><h3>Estratégia antes de ferramenta</h3><p>Primeiro o objetivo e o público. A escolha de canal, plataforma ou IA vem como consequência.</p></li>
+        <li data-reveal><h3>Criatividade aplicada ao negócio</h3><p>A ideia precisa ser reconhecível e também levar a uma ação que faça sentido para a empresa.</p></li>
+        <li data-reveal><h3>Marketing integrado à tecnologia</h3><p>Mensagem, site, atendimento e processos desenhados para funcionar em sequência.</p></li>
+        <li data-reveal><h3>IA com critério</h3><p>Ferramentas digitais e inteligência artificial para ganhar clareza e tempo, com revisão humana e limites definidos.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cena" id="metodo">
+    <div class="wrap">
+      <div class="cabeca"><h2>Metodologia</h2><p class="lead">Organização e acompanhamento contínuo, do primeiro diagnóstico aos ajustes seguintes.</p></div>
+      <Metodo />
+    </div>
+  </section>
+  <Chamada />
+</Base>

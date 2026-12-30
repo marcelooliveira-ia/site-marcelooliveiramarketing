@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Chamada from '../../components/Chamada.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  return (await getCollection('conteudos')).map((a) => ({ params: { slug: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const { Content } = await render(a);
+const data = a.data.data.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base titulo={`${a.data.titulo} | Marcelo Oliveira`} descricao={a.data.resumo} tipo="article" cena={{ s: 2, x: 4.5, y: 1.2, k: 0.55, a: 0.45 }}>
+  <article>
+    <header class="topo-pagina" style="padding-bottom:40px">
+      <div class="wrap">
+        <p class="rotulo">{a.data.tema}</p>
+        <h1>{a.data.titulo}</h1>
+        <p class="lead">{a.data.resumo}</p>
+        <p style="color:var(--mudo);font-size:.92rem">Marcelo Oliveira · <time datetime={a.data.data.toISOString().slice(0, 10)}>{data}</time></p>
+      </div>
+    </header>
+    <div class="cena fundo" style="padding-top:20px">
+      <div class="wrap"><div class="artigo"><Content /><p><a class="seta" href="/conteudos/">Voltar para Conteúdos</a></p></div></div>
+    </div>
+  </article>
+  <Chamada />
+</Base>

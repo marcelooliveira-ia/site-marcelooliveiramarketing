@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import Frentes from '../../components/Frentes.astro';
+import Chamada from '../../components/Chamada.astro';
+---
+<Base titulo="Soluções | Marcelo Oliveira Marketing Digital & IA"
+  descricao="Conheça as quatro especialidades: Marketing Digital, Criação de Sites, Inteligência Artificial e Automação, e como elas se complementam."
+  cena={{ s: 1, x: 3.4, y: 0.6, k: 0.8 }}>
+  <section class="topo-pagina" data-state="1" data-x="3.6" data-y="1" data-scale="0.72" data-alpha="0.8">
+    <div class="wrap">
+      <p class="rotulo">Soluções</p>
+      <h1>Comece pelo problema. A solução vem depois.</h1>
+      <p class="lead">Quatro especialidades que podem ser contratadas pelo que a sua empresa precisa agora e conectadas conforme ela avança.</p>
+    </div>
+  </section>
+  <section class="cena fundo" style="padding-top:clamp(40px,6vw,80px)" data-state="1" data-x="0" data-y="0" data-scale="1.1" data-alpha="0.14">
+    <div class="wrap"><Frentes nivel="h2" /></div>
+  </section>
+  <section class="cena claro" data-eclipse>
+    <div class="wrap">
+      <div class="cabeca"><h2>Por onde a sua necessidade aparece?</h2></div>
+      <dl class="lista">
+        <div data-reveal><dt>“Preciso ser visto e entendido.”</dt><dd>A conversa começa por <a class="seta" href="/solucoes/marketing-digital/">Marketing Digital</a>.</dd></div>
+        <div data-reveal><dt>“Preciso de um endereço que me represente.”</dt><dd>O ponto de partida é <a class="seta" href="/solucoes/criacao-de-sites/">Criação de Sites</a>.</dd></div>
+        <div data-reveal><dt>“Gasto muito tempo lendo, escrevendo e respondendo.”</dt><dd>Vale avaliar <a class="seta" href="/solucoes/inteligencia-artificial/">Inteligência Artificial</a>.</dd></div>
+        <div data-reveal><dt>“Repito as mesmas tarefas e perco informação.”</dt><dd>O caminho passa por <a class="seta" href="/solucoes/automacao/">Automação</a>.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <Chamada titulo="Não sabe qual solução escolher?" texto="Descreva a situação com suas palavras. O primeiro trabalho é entender o que realmente precisa ser resolvido." />
+</Base>
