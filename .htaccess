@@ -1,0 +1,54 @@
+# Hostinger (LiteSpeed/Apache) - marcelooliveiramarketing.com.br
+# Redirecionamentos e HSTS valem só para o domínio oficial; o endereço temporário fica de fora.
+
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+Options -Indexes
+AddType font/woff2 .woff2
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1) Arquivos e pastas ocultos (.git, .env etc.) respondem 404. Exceção: .well-known (certificado SSL)
+  RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L]
+
+  # 2) Cópias, pacotes e arquivos de projeto respondem 404
+  RewriteRule (\.(bak|old|orig|swp|log|sql|zip|tar|gz|7z|rar|sh|md|ya?ml|lock)|~)$ - [NC,R=404,L]
+  RewriteRule (^|/)(composer\.json|package(-lock)?\.json)$ - [NC,R=404,L]
+
+  # 3) www -> sem www, já em HTTPS
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTP_HOST} ^www\.marcelooliveiramarketing\.com\.br(:\d+)?$ [NC]
+  RewriteRule ^ https://marcelooliveiramarketing.com.br%{REQUEST_URI} [L,R=301]
+
+  # 4) HTTP -> HTTPS
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTP_HOST} ^marcelooliveiramarketing\.com\.br(:\d+)?$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://marcelooliveiramarketing.com.br%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase Host ^(www\.)?marcelooliveiramarketing\.com\.br(:\d+)?$ DOMINIO_OFICIAL
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # HSTS curto no início; aumentar só depois de 1 a 2 semanas estáveis
+  Header always set Strict-Transport-Security "max-age=300" env=DOMINIO_OFICIAL
+
+  <FilesMatch "\.(png|ico|svg|woff2)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(html|js|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript image/svg+xml
+</IfModule>
