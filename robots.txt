@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://restored-forestgreen-spoonbill-89.hostingersite.com/sitemap.xml
